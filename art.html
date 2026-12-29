@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> nada abdelwahab ~ art </title>
+  <!-- the Nunito font from Google Fonts, in regular (400) and bold (700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <!-- the same stylesheet as the home page, so all the pages match -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      home
+    </a>
+
+    <input type="range" class="hue-slider" min="0" max="360" value="0" aria-label="Change the page's colors" autocomplete="off">
+  </header>
+
+  <main>
+    <!-- the same glass band that's behind my name on the home page -->
+    <div class="name-band">
+      <div class="intro-text">
+        <h1>
+          art
+        </h1>
+        <p>
+          things i've drawn, painted, and animated
+        </p>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="projects.html">
+          projects
+        </a></li>
+        <li><a href="music.html">
+          music
+        </a></li>
+        <li><a href="cool-links.html">
+          cool links
+        </a></li>
+        <li><a href="contact.html">
+          contact
+        </a></li>
+      </ul>
+    </nav>
+
+    <!-- an iframe is a window showing another website, here youtube's player -->
+    <section id="music-video" class="text-section">
+      <h2>
+        commissioned music videos
+      </h2>
+
+      <div class="panel">
+        <iframe class="video" src="https://www.youtube.com/embed/FlTzBD_3iO0"
+                title="i hate shoegaze by jimrat, music video" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
+        <iframe class="video" src="https://www.youtube.com/embed/ggD3g8hhUgI"
+                title="jimrat by jimrat, music video" loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="encrypted-media; picture-in-picture; fullscreen"></iframe>
+      </div>
+    </section>
+
+    <!-- loading="lazy" waits to download a picture until you scroll near it.
+         width and height are the file's size in pixels, so the browser can save its spot -->
+    <section id="animations" class="text-section">
+      <h2>
+        animations
+      </h2>
+
+      <div class="panel gallery">
+        <img src="images/art/title-card.gif" width="480" height="320" loading="lazy"
+             alt="A person tangled in cables in front of the word jimrat">
+        <img src="images/art/guitar-store.gif" width="480" height="320" loading="lazy"
+             alt="A person sitting in front of a wall of guitars">
+        <img src="images/art/keyboard.gif" width="480" height="320" loading="lazy"
+             alt="A person slumped over a keyboard, under a screen showing a pair of eyes">
+        <img src="images/art/rooftop.gif" width="480" height="320" loading="lazy"
+             alt="One person standing over another in a chair on a rooftop, with power lines behind them">
+        <img src="images/art/surveillance.gif" width="480" height="320" loading="lazy"
+             alt="A person in black surrounded by old monitors showing fanged mouths">
+        <img src="images/art/tunnel.gif" width="480" height="320" loading="lazy"
+             alt="A person sitting in a round tunnel full of pipes and cables">
+      </div>
+    </section>
+
+    <section id="paintings" class="text-section">
+      <h2>
+        paintings
+      </h2>
+
+      <div class="panel gallery">
+        <img src="images/art/portrait1.jpg" width="1400" height="1394" loading="lazy"
+             alt="Painting of two pale faces side by side, one of them upside down">
+        <img src="images/art/portrait2.jpg" width="1039" height="1400" loading="lazy"
+             alt="Painted portrait of a man in a dark jacket, lit in warm orange">
+        <img src="images/art/still-life-painting.jpg" width="1029" height="1400" loading="lazy"
+             alt="Painting of potted plants, a pepper mill, a metal jug, and eggs on a counter">
+      </div>
+    </section>
+
+    <section id="sketches" class="text-section">
+      <h2>
+        sketches
+      </h2>
+
+      <div class="panel gallery">
+        <img src="images/art/sketch1.jpg" width="1120" height="1400" loading="lazy"
+             alt="Sketchbook page with a doll-like character, a boot, a hand, gears, and stars">
+        <img src="images/art/sketch2.jpg" width="1400" height="1050" loading="lazy"
+             alt="Open sketchbook with two detailed pen drawings of surreal figures">
+        <img src="images/art/life-sketches.jpg" width="870" height="1400" loading="lazy"
+             alt="Pencil studies of six hands in different poses">
+        <img src="images/art/still-life-sketches.jpg" width="895" height="1186" loading="lazy"
+             alt="Ink drawings of a fork and knife in a napkin, and two oysters">
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Nada Abdelwahab 2026
+    </p>
+  </footer>
+
+  <script>
+    // when the slider moves, copy its number into --hue. style.css does the rest
+    const hueSlider = document.querySelector(".hue-slider");
+
+    hueSlider.addEventListener("input", () => {
+      document.documentElement.style.setProperty("--hue", hueSlider.value + "deg");
+    });
+  </script>
+</body>
+</html>

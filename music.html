@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> nada abdelwahab ~ music </title>
+  <!-- the Nunito font from Google Fonts, in regular (400) and bold (700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <!-- the same stylesheet as the home page, so all the pages match -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      home
+    </a>
+
+    <input type="range" class="hue-slider" min="0" max="360" value="0" aria-label="Change the page's colors" autocomplete="off">
+  </header>
+
+  <main>
+    <!-- the same glass band that's behind my name on the home page -->
+    <div class="name-band">
+      <div class="intro-text">
+        <h1>
+          music
+        </h1>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="projects.html">
+          projects
+        </a></li>
+        <li><a href="art.html">
+          art
+        </a></li>
+        <li><a href="cool-links.html">
+          cool links
+        </a></li>
+        <li><a href="contact.html">
+          contact
+        </a></li>
+      </ul>
+    </nav>
+
+    <!-- one section per song -->
+    <section id="the-rift" class="text-section">
+      <div class="song">
+        <!-- the outer div adds the shooting star. the inner one is the glass box beside it -->
+        <div class="song-text">
+          <div class="panel">
+            <h2>
+              Debut single: The Rift [Demo] - out now!
+            </h2>
+            <p>
+              my imaginary band: I'm Afraid That I
+            </p>
+            <p>
+              artwork by me
+            </p>
+          </div>
+        </div>
+
+        <img class="album-art" src="images/music/the-rift.jpg" width="1000" height="1000"
+             alt="The Rift (Demo) by I'm Afraid That I, album art">
+
+        <!-- the links only have pictures in them, so the alt text says where they go -->
+        <div class="icon-links">
+          <a href="https://open.spotify.com/track/5ZirWP3DX0K1xvx3H7QX4v">
+            <img src="images/assets/buttons/spotify.png" width="250" height="250" alt="Listen on Spotify">
+          </a>
+          <a href="https://music.apple.com/us/album/the-rift-demo-single/1768669484">
+            <img src="images/assets/buttons/apple_music.png" width="250" height="250" alt="Listen on Apple Music">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- the songs i host myself. data-song is the file each button plays.
+         the script at the bottom of the page does the playing -->
+    <section id="midi-rock" class="text-section">
+      <h2>
+        album prototypes
+      </h2>
+
+      <p>
+        In 2020 quarantine, I made 3 rock albums for my imaginary band. Most are just MIDI demos, some has guitar recordings on top, and some use GarageBand synth instruments. The sound is inspired by my favorite bands: Breaking Benjamin, Three Days Grace, Korn, Chevelle, Tool, MCR, etc...
+      </p>
+
+      <p>
+        * = I recommend
+      </p>
+
+      <div class="panel album">
+        <h3>
+          Integrate_
+        </h3>
+        <ul class="tracks">
+          <li>
+            <button class="play" data-song="audio/integrate/cold-cycles.mp3" aria-label="play Cold Cycles"></button>
+            <span class="track-name">Cold Cycles*</span>
+            <span class="track-time">5:30</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/track-2.mp3" aria-label="play Track 2"></button>
+            <span class="track-name">Track 2</span>
+            <span class="track-time">4:17</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/alveoli.mp3" aria-label="play Alveoli"></button>
+            <span class="track-name">Alveoli</span>
+            <span class="track-time">4:24</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/jam.mp3" aria-label="play Jam"></button>
+            <span class="track-name">Jam</span>
+            <span class="track-time">4:09</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/etherea.mp3" aria-label="play Etherea"></button>
+            <span class="track-name">Etherea</span>
+            <span class="track-time">3:46</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/15-days.mp3" aria-label="play 15 Days"></button>
+            <span class="track-name">15 Days</span>
+            <span class="track-time">4:04</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/mellon-collies-march.mp3" aria-label="play Mellon Collie's March"></button>
+            <span class="track-name">Mellon Collie's March</span>
+            <span class="track-time">3:12</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/heavy-heart.mp3" aria-label="play Heavy Heart"></button>
+            <span class="track-name">Heavy Heart</span>
+            <span class="track-time">4:49</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/desensitize.mp3" aria-label="play Desensitize"></button>
+            <span class="track-name">Desensitize</span>
+            <span class="track-time">2:59</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/a-catharsis-of-sorts.mp3" aria-label="play A Catharsis, of Sorts"></button>
+            <span class="track-name">A Catharsis, of Sorts</span>
+            <span class="track-time">3:42</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/the-rift.mp3" aria-label="play The Rift"></button>
+            <span class="track-name">The Rift*</span>
+            <span class="track-time">4:11</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/integrate/fridge-ian.mp3" aria-label="play Fridge Ian"></button>
+            <span class="track-name">Fridge Ian*</span>
+            <span class="track-time">5:54</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel album no-glass">
+        <h3>
+          me attempting to play the cold cycles solo
+        </h3>
+        <ul class="tracks">
+          <li>
+            <button class="play" data-song="audio/integrate/the-solo.mp3" aria-label="play The Solo"></button>
+            <span class="track-name">The Solo</span>
+            <span class="track-time">0:58</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel album">
+        <h3>
+          Sophomore Slump, Definitely
+        </h3>
+        <ul class="tracks">
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/pep-riley.mp3" aria-label="play Pep Riley"></button>
+            <span class="track-name">Pep Riley*</span>
+            <span class="track-time">4:04</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/the-sophomore.mp3" aria-label="play The Sophomore"></button>
+            <span class="track-name">The Sophomore*</span>
+            <span class="track-time">3:29</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/walking-bass-in-the-dark.mp3" aria-label="play Walking Bass in the Dark"></button>
+            <span class="track-name">Walking Bass in the Dark</span>
+            <span class="track-time">1:07</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/precursor-blind-pilot.mp3" aria-label="play Precursor/Blind Pilot"></button>
+            <span class="track-name">Precursor/Blind Pilot</span>
+            <span class="track-time">5:09</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/shock.mp3" aria-label="play Shock"></button>
+            <span class="track-name">Shock</span>
+            <span class="track-time">3:55</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/the-nomadic-episode.mp3" aria-label="play The Nomadic Episode"></button>
+            <span class="track-name">The Nomadic Episode</span>
+            <span class="track-time">1:58</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/what-am-i-feeling.mp3" aria-label="play What Am I Feeling?"></button>
+            <span class="track-name">What Am I Feeling?</span>
+            <span class="track-time">2:01</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/blood.mp3" aria-label="play Blood"></button>
+            <span class="track-name">Blood</span>
+            <span class="track-time">3:52</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/far-away-bonus-track.mp3" aria-label="play Far Away (Breaking Benjamin Cover)"></button>
+            <span class="track-name">Far Away (Breaking Benjamin Cover)</span>
+            <span class="track-time">4:52</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/you-dont-know-black-until-youre-blind.mp3" aria-label="play You Don't Know Black Until You're Blind"></button>
+            <span class="track-name">You Don't Know Black Until You're Blind</span>
+            <span class="track-time">1:39</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/sophomore-slump/ending.mp3" aria-label="play Ending"></button>
+            <span class="track-name">Ending*</span>
+            <span class="track-time">4:56</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel album">
+        <h3>
+          Disintegrate
+        </h3>
+        <ul class="tracks">
+          <li>
+            <button class="play" data-song="audio/disintegrate/light-descending.mp3" aria-label="play Light Descending"></button>
+            <span class="track-name">Light Descending</span>
+            <span class="track-time">3:53</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/plunge.mp3" aria-label="play Plunge"></button>
+            <span class="track-name">Plunge</span>
+            <span class="track-time">3:04</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/bat-song.mp3" aria-label="play Bat Song"></button>
+            <span class="track-name">Bat Song</span>
+            <span class="track-time">3:11</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/when-you-find-your-way.mp3" aria-label="play When You Find Your Way"></button>
+            <span class="track-name">When You Find Your Way</span>
+            <span class="track-time">4:43</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/hokkaido.mp3" aria-label="play Hokkaido"></button>
+            <span class="track-name">Hokkaido*</span>
+            <span class="track-time">3:26</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/emotional-limbo.mp3" aria-label="play Emotional Limbo"></button>
+            <span class="track-name">Emotional Limbo</span>
+            <span class="track-time">3:05</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/the-human-pickle-exhibit.mp3" aria-label="play The Human Pickle Exhibit"></button>
+            <span class="track-name">The Human Pickle Exhibit</span>
+            <span class="track-time">3:07</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/the-catacombs.mp3" aria-label="play The Catacombs"></button>
+            <span class="track-name">The Catacombs*</span>
+            <span class="track-time">5:30</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/the-deaths-of-other-men.mp3" aria-label="play The Deaths of Other Men"></button>
+            <span class="track-name">The Deaths of Other Men</span>
+            <span class="track-time">3:18</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/leaving.mp3" aria-label="play Leaving"></button>
+            <span class="track-name">Leaving</span>
+            <span class="track-time">3:02</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/pigeon-corpse.mp3" aria-label="play Pigeon Corpse"></button>
+            <span class="track-name">Pigeon Corpse</span>
+            <span class="track-time">3:23</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/disintegrate/goodbye.mp3" aria-label="play Goodbye"></button>
+            <span class="track-name">Goodbye*</span>
+            <span class="track-time">4:27</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="other" class="text-section">
+      <h2>
+        other
+      </h2>
+
+      <p>
+        I've been told a lot of my compositions sound like video game music.
+      </p>
+
+      <div class="panel">
+        <ul class="tracks">
+          <li>
+            <button class="play" data-song="audio/hyperpop/its-not-the-end.mp3" aria-label="play It's not the end"></button>
+            <span class="track-name">It's not the end*</span>
+            <span class="track-time">3:14</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/other/winter-broke-its-promise-to-me.mp3" aria-label="play Winter Broke Its Promise to Me: Medley"></button>
+            <span class="track-name">Winter Broke Its Promise to Me: Medley</span>
+            <span class="track-time">5:42</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/other/clarinet-sonatina.mp3" aria-label="play Clarinet Sonatina"></button>
+            <span class="track-name">Clarinet Sonatina</span>
+            <span class="track-time">3:28</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/other/mellons-medley.mp3" aria-label="play Mellon's Medley"></button>
+            <span class="track-name">Mellon's Medley</span>
+            <span class="track-time">7:28</span>
+          </li>
+          <li>
+            <button class="play" data-song="audio/other/my-calamitous-love.mp3" aria-label="play another piano piece"></button>
+            <span class="track-name">another piano piece</span>
+            <span class="track-time">2:08</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Nada Abdelwahab 2026
+    </p>
+  </footer>
+
+  <script>
+    // when the slider moves, copy its number into --hue. style.css does the rest
+    const hueSlider = document.querySelector(".hue-slider");
+
+    hueSlider.addEventListener("input", () => {
+      document.documentElement.style.setProperty("--hue", hueSlider.value + "deg");
+    });
+
+    // one player shared by every song, so only one can play at a time.
+    // a song only downloads when you press its button
+    const player = new Audio();
+    let current = null;  // the row (<li>) of the song that's playing or paused
+    let startAt = null;  // where to start a song that's still loading, from 0 to 1
+
+    // switch a row's button between play and pause, for both the picture and screen readers
+    function showPlaying(row, isPlaying) {
+      const button = row.querySelector(".play");
+      const name = row.querySelector(".track-name").textContent;
+      button.classList.toggle("playing", isPlaying);
+      button.setAttribute("aria-label", (isPlaying ? "pause " : "play ") + name);
+    }
+
+    // change to a different song and play it
+    function startSong(row) {
+      if (current) {
+        showPlaying(current, false);
+        current.classList.remove("current");
+        current.querySelector(".seek").value = 0;
+      }
+      current = row;
+      current.classList.add("current");  // style.css shows the slider for this one
+      startAt = 0;
+      player.src = row.querySelector(".play").dataset.song;
+      player.play();
+    }
+
+    document.querySelectorAll(".tracks li").forEach((row) => {
+      // add a slider to every song here, instead of writing it in the html over and over
+      const seek = document.createElement("input");
+      seek.type = "range";
+      seek.className = "seek";
+      seek.min = 0;
+      seek.max = 1;
+      seek.step = "any";  // lets it stop anywhere, not just on whole numbers
+      seek.value = 0;
+      seek.setAttribute("aria-label", "position in " + row.querySelector(".track-name").textContent);
+      row.append(seek);
+
+      row.querySelector(".play").addEventListener("click", () => {
+        if (row !== current) {
+          startSong(row);
+        } else if (player.paused) {
+          player.play();
+        } else {
+          player.pause();
+        }
+      });
+
+      // dragging the slider jumps to that part of the song
+      seek.addEventListener("input", () => {
+        const position = Number(seek.value);
+        if (startAt !== null) {
+          startAt = position;  // still loading, so save it for later
+        } else {
+          player.currentTime = position * player.duration;
+        }
+      });
+    });
+
+    // the song's length is known now, so jump to where it should start
+    player.addEventListener("loadedmetadata", () => {
+      player.currentTime = startAt * player.duration;
+      startAt = null;
+    });
+
+    // move the slider along while the song plays
+    player.addEventListener("timeupdate", () => {
+      if (startAt === null) {
+        current.querySelector(".seek").value = player.currentTime / player.duration;
+      }
+    });
+
+    // the player announces when it starts, stops, or reaches the end of a song
+    player.addEventListener("play", () => showPlaying(current, true));
+    player.addEventListener("pause", () => showPlaying(current, false));
+    player.addEventListener("ended", () => {
+      showPlaying(current, false);
+      current.querySelector(".seek").value = 0;
+    });
+  </script>
+</body>
+</html>

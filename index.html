@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> nada abdelwahab ~ home </title>
+  <!-- the Nunito font from Google Fonts, in regular (400) and bold (700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header"> 
+    <!-- 0 to 360 because hues go around a circle. 360 lands back on the original colors -->
+    <input type="range" class="hue-slider" min="0" max="360" value="0" aria-label="Change the page's colors" autocomplete="off">
+  </header>
+
+  <main>
+    <section class="intro">
+      <img src="images/profile_picture.jpg" alt="Profile picture" class="profile-pic">
+      <!-- just decoration. alt="" tells screen readers to skip it -->
+      <img src="images/assets/designbits/star1.png" alt="" class="photo-star">
+
+      <div class="name-band">
+        <h1>
+          <!-- my name, one span per letter so they can jump one after another.
+               i = its place in line. start and end = where it begins and ends in the image -->
+          <span class="name" role="img" aria-label="Nada Abdelwahab">
+            <span class="letter" style="--i: 0; --start: 0.00%; --end: 9.04%">N</span>
+            <span class="letter" style="--i: 1; --start: 9.04%; --end: 15.65%">a</span>
+            <span class="letter" style="--i: 2; --start: 15.65%; --end: 22.56%">d</span>
+            <span class="letter" style="--i: 3; --start: 22.56%; --end: 31.81%">a</span>
+            <span class="letter" style="--i: 4; --start: 31.81%; --end: 40.16%">A</span>
+            <span class="letter" style="--i: 5; --start: 40.16%; --end: 46.81%">b</span>
+            <span class="letter" style="--i: 6; --start: 46.81%; --end: 53.72%">d</span>
+            <span class="letter" style="--i: 7; --start: 53.72%; --end: 60.63%">e</span>
+            <span class="letter" style="--i: 8; --start: 60.63%; --end: 62.97%">l</span>
+            <span class="letter" style="--i: 9; --start: 62.97%; --end: 72.01%">w</span>
+            <span class="letter" style="--i: 10; --start: 72.01%; --end: 78.88%">a</span>
+            <span class="letter" style="--i: 11; --start: 78.88%; --end: 85.31%">h</span>
+            <span class="letter" style="--i: 12; --start: 85.31%; --end: 92.05%">a</span>
+            <span class="letter" style="--i: 13; --start: 92.05%; --end: 100.00%">b</span>
+          </span>
+        </h1>
+
+        <div class="intro-text">
+          <p class="tagline">
+            programmer | engineer | musician | artist
+          </p>
+          <p>
+            Vancouver, BC
+          </p>
+        </div>
+      </div>
+
+      <nav>
+
+        <ul>
+          <li><a href="projects.html">
+            projects
+          </a></li>
+          <li><a href="music.html">
+            music
+          </a></li>
+          <li><a href="art.html">
+            art
+          </a></li>
+          <li><a href="cool-links.html">
+            cool links
+          </a></li>
+          <li><a href="contact.html">
+            contact
+          </a></li>
+        </ul>
+
+      </nav>
+    </section>
+
+    <!-- each section has its own id, a heading, and a panel (the box) for its content -->
+    <section id="about" class="text-section">
+      <h2>
+        about me
+      </h2>
+
+      <div class="panel">
+        <p>
+          I'm a Vancouver-based programmer and engineer with a Master of Engineering in 
+          electrical and computer engineering from the University of Ottawa, and a background in 
+          computer science and neuroscience from Boston University.
+        </p>
+        <p>
+          Most recently, I was a research assistant at the Ottawa Hospital Research Institute, 
+          where I developed a computer vision tool that automatically scores the Balance Error 
+          Scoring System (BESS), a clinical balance test.
+        </p>
+        <p>
+          I'm open to work of all kinds in Vancouver, and I'm always happy to learn something new.
+        </p>
+      </div>
+    </section>
+
+    <section id="interests" class="text-section">
+      <h2>
+        interests
+      </h2>
+
+      <div class="panel">
+        <ul class="interests">
+          <li> computer vision </li>
+          <li> algorithms analysis </li>
+          <li> firmware </li>
+          <li> robotics </li>
+          <li> web development </li>
+          <li> SaaS </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="edu" class="text-section">
+      <h2>
+        education
+      </h2>
+
+      <div class="panel">
+        <dl class="edu">
+          <dt> Boston University (2020-2024) </dt>
+          <dd> BA neuroscience </dd>
+          <dd> BA computer science </dd>
+
+          <dt> University of Ottawa (2026) </dt>
+          <dd> MEng electrical and computer engineering </dd>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+<footer class="site-footer">
+  <p>
+    Nada Abdelwahab 2026
+  </p>
+</footer>
+
+  <script>
+    // when the slider moves, copy its number into --hue. style.css does the rest
+    const hueSlider = document.querySelector(".hue-slider");
+
+    hueSlider.addEventListener("input", () => {
+      document.documentElement.style.setProperty("--hue", hueSlider.value + "deg");
+    });
+
+    // when the mouse enters my name, add the "jumping" class, which starts the animation in style.css.
+    // when the last letter lands, take the class off so it can play again next time
+    const nameArt = document.querySelector(".name");
+
+    nameArt.addEventListener("mouseenter", () => nameArt.classList.add("jumping"));
+
+    nameArt.addEventListener("animationend", (event) => {
+      if (event.target === nameArt.lastElementChild) {
+        nameArt.classList.remove("jumping");
+      }
+    });
+  </script>
+</body>
+</html>

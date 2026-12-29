@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> nada abdelwahab ~ projects </title>
+  <!-- the Nunito font from Google Fonts, in regular (400) and bold (700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <!-- the same stylesheet as the home page, so both pages match -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      home
+    </a>
+
+    <input type="range" class="hue-slider" min="0" max="360" value="0" aria-label="Change the page's colors" autocomplete="off">
+  </header>
+
+  <main>
+    <!-- the same glass band that's behind my name on the home page -->
+    <div class="name-band">
+      <div class="intro-text">
+        <h1>
+          projects
+        </h1>
+        <p>
+          things i've built
+        </p>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="music.html">
+          music
+        </a></li>
+        <li><a href="art.html">
+          art
+        </a></li>
+        <li><a href="cool-links.html">
+          cool links
+        </a></li>
+        <li><a href="contact.html">
+          contact
+        </a></li>
+      </ul>
+    </nav>
+
+    <!-- one section per project -->
+    <section id="dancevis" class="text-section">
+      <h2>
+        DanceVis
+      </h2>
+
+      <div class="panel">
+        <p>
+          A Windows app that turns a dance video into 3D motion you can view from any angle,
+          frame by frame. It uses computer vision to track the dancer's body and hands, then
+          moves a 3D mannequin to match. This is a completely free tool to help animators 
+          visualize motion from any camera angle!
+        </p>
+        <p>
+          Made with Unity, C#, and Python, with MediaPipe and RTMPose for the motion tracking.
+        </p>
+        <!-- one dance cut into 4 parts. 2 and 3 are from a higher camera angle -->
+        <div class="clips">
+          <img src="images/projects/dancevis-1.gif" width="480" height="270" loading="lazy"
+               alt="The DanceVis mannequin standing, then starting to dance">
+          <img src="images/projects/dancevis-2.gif" width="480" height="270" loading="lazy"
+               alt="The mannequin dancing, seen from high above">
+          <img src="images/projects/dancevis-3.gif" width="480" height="270" loading="lazy"
+               alt="The mannequin still dancing, seen from high above">
+          <img src="images/projects/dancevis-4.gif" width="480" height="270" loading="lazy"
+               alt="The mannequin leaning and dancing, seen from farther away">
+        </div>
+
+        <p>
+          <a href="https://github.com/nawahab/DanceVis">See DanceVis on GitHub</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- TO ADD A PROJECT: copy everything between the dashed lines, paste it below this comment,
+         and fill it in. each id has to be different.
+    ............................................................
+    <section id="project-id" class="text-section">
+      <h2>
+        project name
+      </h2>
+
+      <div class="panel">
+        <p>
+          what it does, why i made it, and what i used
+        </p>
+        <p>
+          <a href="https://example.com">see the code</a>
+        </p>
+      </div>
+    </section>
+    ............................................................
+    -->
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Nada Abdelwahab 2026
+    </p>
+  </footer>
+
+  <script>
+    // when the slider moves, copy its number into --hue. style.css does the rest
+    const hueSlider = document.querySelector(".hue-slider");
+
+    hueSlider.addEventListener("input", () => {
+      document.documentElement.style.setProperty("--hue", hueSlider.value + "deg");
+    });
+  </script>
+</body>
+</html>

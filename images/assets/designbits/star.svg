@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="147 101 147 102" width="147" height="102">
+  <defs>
+    <!-- greys going light and dark, like a room reflected in metal -->
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="147" y1="101" x2="294" y2="203">
+      <stop offset="0" stop-color="#d5d5d8"/>
+      <stop offset="0.4" stop-color="#a9a9ae"/>
+      <stop offset="0.62" stop-color="#bcbcc1"/>
+      <stop offset="1" stop-color="#87878d"/>
+    </linearGradient>
+    <!-- chrome: soft bands of light and dark that follow the edges of any shape -->
+    <filter id="chrome" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <!-- 1. wide white shine coming up from the bottom left edges -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="3.4" dy="-3.4" result="p1"/>
+      <feComposite in="SourceAlpha" in2="p1" operator="out" result="a1"/>
+      <feFlood flood-color="#ffffff"/>
+      <feComposite in2="a1" operator="in" result="shine"/>
+      <!-- 2. white streak just under the dark top edge -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/>
+      <feOffset dx="-6" dy="6" result="p2"/>
+      <feComposite in="SourceAlpha" in2="p2" operator="out" result="a2"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.9"/>
+      <feComposite in2="a2" operator="in" result="streak"/>
+      <!-- 3. dark reflection along the top right edges -->
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2.2"/>
+      <feOffset dx="-3.2" dy="3.2" result="p3"/>
+      <feComposite in="SourceAlpha" in2="p3" operator="out" result="a3"/>
+      <feFlood flood-color="#3c3c42"/>
+      <feComposite in2="a3" operator="in" result="dark"/>
+      <!-- 4. thin dark outline -->
+      <feMorphology in="SourceAlpha" operator="erode" radius="0.6"/>
+      <feGaussianBlur stdDeviation="0.5" result="p4"/>
+      <feComposite in="SourceAlpha" in2="p4" operator="out" result="a4"/>
+      <feFlood flood-color="#4a4a50" flood-opacity="0.85"/>
+      <feComposite in2="a4" operator="in" result="line"/>
+      <feMerge>
+        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="shine"/>
+        <feMergeNode in="streak"/>
+        <feMergeNode in="dark"/>
+        <feMergeNode in="line"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#chrome)" fill="url(#silver)">
+    <path d="M275.2 111.3L268.5 132.6Q263.1 150.1 272.3 159.1L283.6 170.0L268.9 171.0Q256.9 171.8 252.7 181.4L247.6 193.1L239.8 182.3Q233.5 173.4 214.3 176.6L157.0 186.3L194.2 166.3Q224.6 150.0 223.0 138.9L221.1 125.5L233.9 131.8Q244.3 137.0 258.2 125.4L275.2 111.3Z" stroke="url(#silver)" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,754 @@
+/* defining vars */
+:root {
+  /* colors */
+  --aqua-light: #9ae6ff;
+  --aqua-mid: #3bbcf0;
+  --aqua: #1a9bdc;
+  --aqua-dark: #0b5f8f; 
+  --aqua-darkest: #0d3550; 
+
+  --green-light: #e6ffd0; /* gloss shades for green pills */
+  --green-mid: #b4ef86;
+  --green: #93df5c;
+
+  --ice-light: #f8fafd;
+  --ice-mid: #cfdaea;
+  --ice: #b6c5db; /* average color of the button images */
+  --ice-dark: #98accc;
+
+  --lime: #acf438;
+  --white: #effbff;
+  --pure-white: #ffffff;
+
+  --link-blue: #0000ff;
+  --visited-purple: #800080;
+
+  --shadow: rgba(13, 53, 80, 0.4); /* see-through aqua-darkest */
+
+  --hue: 0deg; /* how far to shift every color. the slider changes this */
+
+  /* extra saturation near yellow. cos() is 1 when the slider is right on yellow and shrinks
+     to 0 a quarter of the way around the color wheel. max() stops it from going below 0 */
+  --yellow-spot: 192deg;  /* where yellow is on the slider */
+  --yellow-boost: 1.5;    /* how much to add. 0 = no boost */
+  --saturation: calc(1 + var(--yellow-boost) * max(0, cos(var(--hue) - var(--yellow-spot))));
+
+  /* different opacities */
+  --high-opacity: rgba(255, 255, 255, 0.8);
+  --mid-opacity: rgba(255, 255, 255, 0.45);
+  --low-opacity: rgba(255, 255, 255, 0.25); 
+
+  /* gradients */
+  --bg-gradient: linear-gradient(
+    to bottom,
+    var(--aqua-light) 0%,
+    var(--aqua-mid) 20%,
+    var(--aqua) 40%,
+    var(--lime) 41%,
+    var(--white) 69%,
+    var(--green-light) 70%,
+    var(--green-mid) 85%,
+    var(--green) 100%
+  );
+  --gloss-glass: linear-gradient(
+    to bottom,
+    var(--high-opacity) 0%,
+    var(--mid-opacity) 50%,
+    var(--low-opacity) 51%,
+    var(--mid-opacity) 100%
+  );
+  --gloss-aqua: linear-gradient(
+    to bottom,
+    var(--aqua-light) 0%,
+    var(--aqua-mid) 50%,
+    var(--aqua) 51%,
+    var(--aqua-mid) 100%
+  );
+  --gloss-green: linear-gradient(
+    to bottom,
+    var(--green-light) 0%,
+    var(--green-mid) 50%,
+    var(--green) 51%,
+    var(--green-mid) 100%
+  );
+  --gloss-ice: linear-gradient(
+    to bottom,
+    var(--ice-light) 0%,
+    var(--ice) 50%,
+    var(--ice-dark) 51%,
+    var(--ice-mid) 100%
+  );
+
+  /* sizes */
+  --bubble-size: min(300px, 55vw); /* 300px, or 55% of the window on small screens */
+  --bubble-shape: 60% 40% 60% 40%; /* tilted oval. corners: top-left, top-right, bottom-right, bottom-left */
+
+  /* corner rounding */
+  --radius:     20px;
+}
+
+html {
+  scroll-behavior: auto;
+  filter: hue-rotate(var(--hue)) saturate(var(--saturation)); /* shifts everything on the page, images too */
+  /* the two numbers are the exact pixel that clicks (right, down).
+     the word after the comma is the backup if the file doesn't load */
+  cursor: url("cursors/erm_actually_big.png") 11 0, auto;
+}
+
+/* anything clickable */
+a,
+.play,
+.seek,
+.hue-slider {
+  cursor: url("cursors/erm_actually_select_big.png") 6 2, pointer;
+}
+
+/* text you can highlight */
+h1, h2, h3, p, dt, dd, .panel li {
+  cursor: url("cursors/erm_actually_type_big.png") 8 12, text;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", "Arial Rounded MT Bold", "Arial Rounded MT", "Proxima Nova", Tahoma, Verdana, sans-serif;
+  font-size: 1.5rem;    /* 24px. the browser's default is 1rem (16px) */
+  color: var(--aqua-darkest);
+  /* replace with an image */
+  background: var(--gloss-ice) fixed;
+}
+
+/* the line graphic, used twice like in the ppt.
+   vw = % of the window's width, so the design scales with the window */
+body::before,
+body::after {
+  content: "";
+  position: fixed;          /* stays still while the page scrolls */
+  z-index: -2;              /* behind everything, but in front of the gradient */
+  width: 112vw;
+  aspect-ratio: 4941 / 3844;
+  background: url("images/assets/designbits/swoosh.png") center / 100% 100% no-repeat;
+  pointer-events: none;     /* the mouse ignores it */
+}
+
+/* left copy: mostly off the left edge */
+body::before {
+  top: -16.4vw;
+  left: -67vw;
+}
+
+/* right copy: turned to point down */
+body::after {
+  top: 4.4vw;
+  left: 7.4vw;
+  transform: rotate(-76deg);
+}
+
+a:link {
+  color: var(--link-blue);
+}
+
+a:visited {
+  color: var(--visited-purple);
+}
+
+.site-header {
+  position: static;
+  display: flex;
+  justify-content: space-between; /* might delete */
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem 1.5rem;
+
+  border-bottom: 1px solid --high-opacity;
+  box-shadow: 0 4px 16pc --aqua-darkest;
+}
+
+/* undo both changes on these, so they keep their real colors */
+.profile-pic,
+.gallery img,
+.clips img,
+.video,
+.song img,
+.icon-links img,
+.hue-slider {
+  filter: saturate(calc(1 / var(--saturation))) hue-rotate(calc(var(--hue) * -1));
+}
+
+/* the track. it goes the long way around the color wheel, from ice blue back to ice blue,
+   so the color under the handle is about what the page turns into */
+.hue-slider {
+  appearance: none;     /* turn off the browser's own slider look */
+  width: 9rem;
+  height: 0.75rem;
+  margin: 0 0 0 auto;   /* auto on the left pushes it all the way right */
+  border: 2px solid var(--pure-white);
+  border-radius: var(--radius);
+  background: linear-gradient(to right in hsl longer hue, var(--ice-dark), var(--ice-dark));
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+/* the handle. chrome/edge/safari and firefox have different names for it,
+   and they have to be written separately or neither works */
+.hue-slider::-webkit-slider-thumb,
+.seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--ice-dark);
+  border-radius: 50%;
+  background: var(--gloss-ice);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.hue-slider::-moz-range-thumb,
+.seek::-moz-range-thumb {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--ice-dark);
+  border-radius: 50%;
+  background: var(--gloss-ice);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 1000;
+  color: var(--aqua-darkest);
+  text-decoration: none;
+}
+
+/* turn the nav's bullet list into a row */
+nav ul {
+  list-style: none;   /* remove the bullets */
+  width: fit-content; /* only as wide as the buttons, not the whole page */
+  margin: 0 auto;     /* center the box */
+  /* top right bottom left. uneven on purpose: the button images have extra
+     empty space at the bottom and right for their shadows, so this evens it out */
+  padding: 1.05rem 0.6rem 0.45rem 0.9rem;
+  border: 4px solid var(--high-opacity); /* a white outline with no background = hollow */
+  border-radius: var(--radius);
+  display: flex;      /* put the <li>s side by side */
+  flex-wrap: wrap;    /* move to a second line if they don't fit */
+  justify-content: center; /* center the buttons in the row */
+  gap: 0.25rem;
+}
+
+/* header buttons: show an image instead of the text */
+.logo,
+nav a {
+  display: block;
+  height: 3.25rem;                    /* the width comes from aspect-ratio below */
+  background-size: 100% 100%;      /* stretch the image to fill the link */
+
+  /* hide the text, but keep it in the html for screen readers */
+  text-indent: 120%;               /* push the text out of the box... */
+  white-space: nowrap;             /* ...on a single line... */
+  overflow: hidden;                /* ...and cut off whatever is outside */
+}
+
+/* grow when the mouse is over a button. no transition = it happens instantly.
+   the negative top/bottom margin cancels out the extra height,
+   so the page below doesn't jump */
+.logo:hover,
+nav a:hover {
+  height: 3.85rem;
+  margin: -0.3rem 0;    /* (3.85 - 3.25) / 2 */
+}
+
+/* [href="..."] picks a link by where it goes.
+   aspect-ratio = the image's width / height in pixels, so it doesn't get squished */
+.logo {
+  background-image: url("images/assets/buttons/home.png");
+  aspect-ratio: 544 / 192;
+}
+
+nav a[href="projects.html"] {
+  background-image: url("images/assets/buttons/projects.png");
+  aspect-ratio: 715 / 193;
+}
+
+nav a[href="art.html"] {
+  background-image: url("images/assets/buttons/art.png");
+  aspect-ratio: 385 / 192;
+}
+
+nav a[href="music.html"] {
+  background-image: url("images/assets/buttons/music.png");
+  aspect-ratio: 544 / 193;
+}
+
+nav a[href="cool-links.html"] {
+  background-image: url("images/assets/buttons/cool_links.png");
+  aspect-ratio: 863 / 192;
+}
+
+nav a[href="contact.html"] {
+  background-image: url("images/assets/buttons/contact.png");
+  aspect-ratio: 714 / 192;
+}
+
+/* profile picture bubble */
+.intro {
+  position: relative;   /* lets the glass below position itself inside .intro */
+}
+
+.profile-pic {
+  display: block;
+  margin: 0 auto;       /* equal space left and right = centered */
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  object-fit: cover;    /* crop the photo to a square instead of squishing it */
+  border-radius: var(--bubble-shape);
+  box-shadow: 0 8px 20px var(--shadow);
+
+  /* the hue filter would lift the photo above its glass, so this puts it back underneath */
+  position: relative;
+  z-index: -1;
+}
+
+/* the glass band behind my name and tagline */
+.name-band {
+  margin: 2rem 0;       /* space above and below. 0 on the sides lets it touch both edges */
+  padding: 0.75rem 0;   /* space between the text and the band's top and bottom */
+  background: var(--gloss-glass); /* same glass as the text boxes */
+}
+
+.name-band h1 {
+  margin: 0;
+}
+
+/* my name as word art. the height adjusts by itself to keep the proportions */
+.name {
+  display: block;
+  position: relative;   /* lets the letters position themselves inside it */
+  margin: 0 auto;       /* centered */
+  width: 600px;
+  max-width: 90%;       /* shrink on small screens */
+  aspect-ratio: 2301 / 335; /* the image's own proportions */
+}
+
+/* each letter is a full copy of the name image, cut down to its own slice */
+.letter {
+  position: absolute;
+  inset: 0;             /* fill .name completely */
+  font-size: 0;         /* hide the real text, since the image shows it */
+  background: url("images/assets/wordart/NadaAbdelwahab.png") center / 100% 100% no-repeat;
+  clip-path: inset(0 calc(100% - var(--end)) 0 var(--start)); /* how much to cut off: top right bottom left */
+}
+
+/* the script in index.html adds "jumping" when the mouse enters my name */
+.jumping .letter {
+  animation: jump 0.2s linear;  /* linear = same speed the whole way */
+  animation-delay: calc(var(--i) * 0.04s); /* each letter starts a little after the one before */
+}
+
+/* one jump: up and back down */
+@keyframes jump {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-25%); }
+  100% { transform: translateY(0); }
+}
+
+/* the glass: an extra circle that css adds, sitting exactly on top of the photo */
+.intro::before {
+  content: "";          /* required, or ::before doesn't appear */
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;       /* centered the same way, so it stays on the photo */
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  border-radius: var(--bubble-shape);
+  background: var(--gloss-glass);
+  mix-blend-mode: soft-light; /* a gentle shine that keeps the photo's own colors */
+  opacity: 1;           /* lower = weaker gloss */
+  box-shadow:
+    inset 0 0 18px 4px var(--white),      /* bright rim */
+    inset 0 -14px 28px var(--aqua-dark);  /* darker curve at the bottom */
+}
+
+/* the chrome frame. its hole is the same shape as the photo, a tiny bit smaller, so it covers the edge */
+.intro::after {
+  content: "";
+  position: absolute;
+  pointer-events: none; /* the mouse ignores it */
+  width: calc(var(--bubble-size) * 1.735); /* bigger than the photo, since the image has empty space around the frame */
+  aspect-ratio: 1181 / 1058;               /* the image's own proportions */
+  background: url("images/assets/designbits/frame1.png") center / 100% 100% no-repeat;
+
+  /* put the frame's top left corner at the photo's center,
+     then pull it back by half its own size so the centers line up */
+  top: calc(var(--bubble-size) / 2);
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* the star on the photo's bottom right corner.
+   everything is based on --bubble-size, so it stays put when the photo changes size */
+.photo-star {
+  position: absolute;
+  z-index: 1;           /* in front of the photo and its glass */
+  pointer-events: none; /* the mouse ignores it */
+  width: calc(var(--bubble-size) * 0.82);
+  top: calc(var(--bubble-size) * 0.54);
+  left: calc(50% - var(--bubble-size) * 0.08); /* starts a bit left of the photo's center */
+}
+
+/* tagline and location */
+.intro-text {
+  text-align: center;
+}
+
+.intro-text p {
+  margin: 0.5rem 0;
+}
+
+/* a heading plus its box */
+.text-section {
+  margin: 1.5rem 1rem;  /* 1.5rem above and below, 1rem left and right */
+}
+
+.text-section h2 {
+  margin: 0 0 0.5rem 1.5rem;  /* top right bottom left. the left lines it up with the text in the box */
+}
+
+/* the star bullet before each header */
+.text-section h2::before {
+  content: "";              /* required, or ::before doesn't appear */
+  display: inline-block;    /* sits in the line like a letter, but can have a size */
+  width: 1.9em;             /* em = relative to the header's own font size */
+  height: 1.9em;
+  margin: -0.2em -0.25em -0.2em -0.35em; /* negative = pulls in the empty space around the turned star */
+  vertical-align: middle;
+  background: url("images/assets/designbits/star1.png") center / contain no-repeat;
+  transform: rotate(90deg);
+}
+
+/* the box behind each section's content */
+.panel {
+  padding: 1rem 1.5rem; /* space between the text and the box's edge */
+  background: var(--gloss-glass);
+  border-radius: var(--radius);
+}
+
+/* paragraphs and lists come with their own margins.
+   remove the ones touching the box's edge so the padding looks even */
+.panel > :first-child {
+  margin-top: 0;
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}
+
+/* hollow sparkle bullets in the interests and cool links lists */
+.interests,
+.link-list {
+  list-style-type: "✧ ";   /* any character in quotes works. the space keeps it off the text */
+}
+
+/* ---------- projects page ---------- */
+
+/* a 2 x 2 grid of gifs */
+.clips {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 columns of equal width */
+  gap: 0.75rem;
+  max-width: 60rem;
+  margin: 1rem auto;        /* centered */
+}
+
+.clips img {
+  display: block;
+  width: 100%;              /* fill the column */
+  height: auto;             /* keep the picture's proportions */
+  border-radius: var(--radius);
+}
+
+/* ---------- art page ---------- */
+
+/* up to 3 columns, each at least 15rem wide. fewer fit on small screens, so phones get 1.
+   pictures fill the first column from top to bottom, then the next */
+.gallery {
+  columns: 3 15rem;
+  column-gap: 1rem;
+  padding: 1.5rem 1.5rem 0.5rem; /* the pictures' 1rem bottom margin makes up the difference */
+}
+
+.panel.gallery img {
+  display: block;
+  width: 100%;              /* fill the column */
+  height: auto;             /* keep the picture's proportions */
+  margin: 0 0 1rem;
+  break-inside: avoid;      /* don't split a picture between two columns */
+  border-radius: var(--radius);
+}
+
+/* the youtube player */
+.video {
+  display: block;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;           /* centered */
+  aspect-ratio: 16 / 9;
+  border: none;             /* iframes come with an ugly border */
+  border-radius: var(--radius);
+}
+
+/* a video that comes right after another video: add a gap between them */
+.video + .video {
+  margin-top: 1rem;
+}
+
+/* ---------- music page ---------- */
+
+.album-art {
+  display: block;
+  width: 24rem;
+  max-width: 100%;          /* shrink on small screens */
+  height: auto;             /* keep it square */
+  margin: 0 auto;           /* centered */
+  border-radius: var(--radius);
+}
+
+/* the title and text above the album art */
+.song {
+  text-align: center;
+}
+
+/* the shooting star with the glass box beside it */
+.song-text {
+  width: fit-content;       /* only as wide as what's inside */
+  margin: 0 auto 1rem;      /* centered, with a gap before the album art */
+  display: grid;
+  grid-template-columns: auto auto; /* the shooting star, then the box */
+  align-items: center;
+  column-gap: 1rem;
+}
+
+/* the shooting star, like a big bullet */
+.song-text::before {
+  content: "";
+  width: 8rem;
+  aspect-ratio: 1253 / 766; /* the image's own proportions */
+  background: url("images/assets/designbits/shooting_star1.png") center / contain no-repeat;
+  transform: scaleX(-1);    /* flip it left to right, like a mirror */
+}
+
+.song h2 {
+  margin: 0;
+}
+
+.song h2::before {
+  display: none;            /* no star bullet on this one */
+}
+
+.song p {
+  margin: 0.25rem 0 0;
+}
+
+/* a row of app buttons, on the music and contact pages */
+.icon-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.icon-links img {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+/* grow like the page buttons. the negative margin cancels out the extra size,
+   so nothing around the button moves */
+.icon-links a:hover img {
+  width: 5.3rem;
+  height: 5.3rem;
+  margin: -0.4rem;          /* (5.3 - 4.5) / 2 */
+}
+
+/* text under a heading with no box behind it. the sides line up with the text in the boxes */
+.text-section > p {         /* > = only paragraphs directly in the section, not inside boxes */
+  margin: 0 1.5rem 0.75rem;
+}
+
+/* one box per album */
+.album {
+  margin-top: 1rem;
+}
+
+/* a box with the same spacing but no background */
+.no-glass {
+  background: none;
+}
+
+.album h3 {
+  margin-bottom: 0.5rem;
+}
+
+/* song lists: 2 columns if there's room for them to be 20rem wide, otherwise 1 */
+.tracks {
+  list-style: none;         /* the play buttons are the bullets */
+  margin: 0;
+  padding: 0;
+  columns: 2 20rem;
+  column-gap: 2rem;
+}
+
+.tracks li {
+  display: grid;
+  grid-template-columns: auto 1fr auto; /* button, name, time. 1fr = all the leftover space */
+  align-items: center;
+  align-content: center;    /* keep everything in the middle of the row */
+  column-gap: 0.5rem;
+  min-height: 3.7rem;       /* room for the slider, so the list doesn't move when it appears */
+  break-inside: avoid;      /* don't split a song between two columns */
+}
+
+/* the slider under each song's name. the script in music.html adds these */
+.seek {
+  display: none;            /* hidden until its song is played */
+  appearance: none;         /* turn off the browser's own slider look */
+  grid-column: 2 / 4;       /* under the name and time, but not the button */
+  width: 100%;
+  height: 0.5rem;
+  margin: 0.25rem 0;
+  border-radius: var(--radius);
+  background: var(--aqua-darkest);
+}
+
+/* the script adds "current" to the song you pressed play on */
+.current .seek {
+  display: block;
+}
+
+.current .play {
+  grid-row: 1 / 3;          /* as tall as the name and the slider together */
+}
+
+/* the handle has the same gloss as the color slider's (see there), just smaller */
+.seek::-webkit-slider-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.seek::-moz-range-thumb {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* the chrome play button */
+.play {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: none;             /* turn off the browser's own button look */
+  background: url("images/assets/designbits/play.png") center / contain no-repeat;
+}
+
+/* the script adds "playing" while a song plays */
+.play.playing {
+  background-image: url("images/assets/designbits/pause.png");
+}
+
+/* on wide windows, leave an empty space on the right as big as the star and its gap,
+   so the box itself is centered over the album art. smaller windows don't have room */
+@media (min-width: 1150px) {
+  .song-text {
+    padding-right: 9rem;    /* 8rem star + 1rem gap */
+  }
+}
+
+/* ---------- cool links page ---------- */
+
+.link-list li {
+  margin-bottom: 0.75rem;
+}
+
+.link-list li:last-child {
+  margin-bottom: 0;         /* so the box's bottom padding looks even */
+}
+
+/* ---------- contact page ---------- */
+
+/* names in the first column, buttons in the second. every 2 things make a row */
+.contact-list {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;      /* line each name up with the middle of its button */
+}
+
+.contact-list p {
+  margin: 0;
+  text-align: right;        /* so the names end right next to the buttons */
+}
+
+/* this image has empty space around it for its shadow, so make it bigger to match the other two.
+   filter: none lets it change color with the slider, like the page buttons */
+.icon-links .download-icon {
+  transform: scale(1.26) translateY(5%);
+  filter: none;
+}
+
+/* the guestbook. it can't stretch to fit its messages, so it scrolls inside if there are a lot */
+.guestbook {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: 45rem;
+  margin: 0 auto;           /* centered */
+  border: none;
+  border-radius: var(--radius);
+}
+
+/* ---------- phones ----------
+   only applies when the window is 600px wide or less.
+   keep this at the end of the file: when two rules tie, the later one wins */
+@media (max-width: 600px) {
+  body {
+    font-size: 1.125rem;  /* 18px */
+  }
+
+  .logo,
+  nav a {
+    height: 2.25rem;
+  }
+
+  .logo:hover,
+  nav a:hover {
+    height: 2.65rem;
+    margin: -0.2rem 0;    /* (2.65 - 2.25) / 2 */
+  }
+
+  nav ul {
+    padding: 0.95rem 0.65rem 0.55rem 0.85rem; /* less uneven, since the shadows shrank too */
+  }
+
+  .hue-slider {
+    width: 6.5rem;
+    height: 0.6rem;
+  }
+
+  .song-text::before {
+    width: 5rem;
+  }
+
+  .hue-slider::-webkit-slider-thumb {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .hue-slider::-moz-range-thumb {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}

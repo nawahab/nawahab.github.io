@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> nada abdelwahab ~ cool links </title>
+  <!-- the Nunito font from Google Fonts, in regular (400) and bold (700) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap">
+  <!-- the same stylesheet as the home page, so all the pages match -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      home
+    </a>
+
+    <input type="range" class="hue-slider" min="0" max="360" value="0" aria-label="Change the page's colors" autocomplete="off">
+  </header>
+
+  <main>
+    <!-- the same glass band that's behind my name on the home page -->
+    <div class="name-band">
+      <div class="intro-text">
+        <h1>
+          cool links
+        </h1>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="projects.html">
+          projects
+        </a></li>
+        <li><a href="music.html">
+          music
+        </a></li>
+        <li><a href="art.html">
+          art
+        </a></li>
+        <li><a href="contact.html">
+          contact
+        </a></li>
+      </ul>
+    </nav>
+
+    <!-- to add a link: copy one <li> and change the address and name -->
+    <section id="links" class="text-section">
+      <div class="panel no-glass">
+        <ul class="link-list">
+          <li>
+            <a href="https://www.tiktok.com/@2return.tothecold">my glass flameworking tiktok</a>
+          </li>
+          <li>
+            <a href="https://petrapixel.neocities.org/indiewebdb/websites">PetraPixel's Indie Web DB</a>
+          </li>
+          <li>
+            <a href="https://angleref.com/">Angle Ref</a>
+          </li>
+          <li>
+            <a href="https://katamari.andrew-boylan.com/">Katamari Object Library</a>
+          </li>
+          <li>
+            <a href="https://arnismc.com/">ArnisMC</a>
+          </li>
+          <li>
+            <a href="https://krftoools.gumroad.com/l/Vooolume-Relief-Brush-Tool">Vooolume</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Nada Abdelwahab 2026
+    </p>
+  </footer>
+
+  <script>
+    // when the slider moves, copy its number into --hue. style.css does the rest
+    const hueSlider = document.querySelector(".hue-slider");
+
+    hueSlider.addEventListener("input", () => {
+      document.documentElement.style.setProperty("--hue", hueSlider.value + "deg");
+    });
+  </script>
+</body>
+</html>
