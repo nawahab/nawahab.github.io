@@ -47,11 +47,35 @@
 
         <div class="intro-text">
           <p class="tagline">
-            programmer | engineer | musician | artist
+            <!-- one span per letter so they can wave, like my name. --i = its place in line -->
+            <span class="wave" role="img" aria-label="software developer">
+              <span class="wave-word"><span style="--i: 0">s</span><span style="--i: 1">o</span><span style="--i: 2">f</span><span style="--i: 3">t</span><span style="--i: 4">w</span><span style="--i: 5">a</span><span style="--i: 6">r</span><span style="--i: 7">e</span></span>
+              <span class="wave-word"><span style="--i: 9">d</span><span style="--i: 10">e</span><span style="--i: 11">v</span><span style="--i: 12">e</span><span style="--i: 13">l</span><span style="--i: 14">o</span><span style="--i: 15">p</span><span style="--i: 16">e</span><span style="--i: 17">r</span></span>
+            </span>
+            | computer vision, graphics, embedded systems
+          </p>
+          <p>
+            also a musician and visual artist
           </p>
           <p>
             Vancouver, BC
           </p>
+        </div>
+
+        <!-- the words under the pictures say what they are, so alt="" skips the pictures -->
+        <div class="icon-links quick-links">
+          <a href="files/NadaAbdelwahabResume.pdf" download>
+            <img class="download-icon" src="images/assets/buttons/download.png" width="177" height="176" alt="">
+            resume
+          </a>
+          <a href="https://www.linkedin.com/in/nada-abdelwahab-842253204">
+            <img src="images/assets/buttons/linkedin.png" width="400" height="400" alt="">
+            LinkedIn
+          </a>
+          <a href="https://github.com/nawahab">
+            <img src="images/assets/buttons/github.png" width="400" height="400" alt="">
+            GitHub
+          </a>
         </div>
       </div>
 
@@ -91,12 +115,47 @@
           computer science and neuroscience from Boston University.
         </p>
         <p>
-          Most recently, I was a research assistant at the Ottawa Hospital Research Institute, 
+          Most recently, I was a student software developer at the Ottawa Hospital Research Institute, 
           where I developed a computer vision tool that automatically scores the Balance Error 
           Scoring System (BESS), a clinical balance test.
         </p>
         <p>
-          I'm open to work of all kinds in Vancouver, and I'm always happy to learn something new.
+          I'm looking for software roles in Vancouver, especially in computer vision, graphics, 
+          games, and embedded systems. I'm always happy to learn something new.
+        </p>
+      </div>
+    </section>
+
+    <!-- a copy of the DanceVis section from projects.html. if one changes, change the other too -->
+    <section id="dancevis" class="text-section">
+      <h2>
+        highlighted project: DanceVis
+      </h2>
+
+      <div class="panel">
+        <p>
+          A Windows app that turns a dance video into 3D motion you can view from any angle,
+          frame by frame. It uses computer vision to track the dancer's body and hands, then
+          moves a 3D mannequin to match. I'm still developing it as a completely free
+          tool to help animators visualize motion from any camera angle!
+        </p>
+        <p>
+          Made with Unity, C#, and Python, with MediaPipe and RTMPose for the motion tracking.
+        </p>
+        <!-- one dance cut into 4 parts. 2 and 3 are from a higher camera angle -->
+        <div class="clips">
+          <img src="images/projects/dancevis-1.gif" width="480" height="270" loading="lazy"
+               alt="The DanceVis mannequin standing, then starting to dance">
+          <img src="images/projects/dancevis-2.gif" width="480" height="270" loading="lazy"
+               alt="The mannequin dancing, seen from high above">
+          <img src="images/projects/dancevis-3.gif" width="480" height="270" loading="lazy"
+               alt="The mannequin still dancing, seen from high above">
+          <img src="images/projects/dancevis-4.gif" width="480" height="270" loading="lazy"
+               alt="The mannequin leaning and dancing, seen from farther away">
+        </div>
+
+        <p>
+          <a href="https://github.com/nawahab/DanceVis">See DanceVis beta on GitHub</a>
         </p>
       </div>
     </section>

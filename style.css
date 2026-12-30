@@ -80,7 +80,7 @@
   );
 
   /* sizes */
-  --bubble-size: min(300px, 55vw); /* 300px, or 55% of the window on small screens */
+  --bubble-size: min(18.75rem, 55vw); /* 18.75rem, or 55% of the window on small screens */
   --bubble-shape: 60% 40% 60% 40%; /* tilted oval. corners: top-left, top-right, bottom-right, bottom-left */
 
   /* corner rounding */
@@ -116,7 +116,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: "Nunito", "Arial Rounded MT Bold", "Arial Rounded MT", "Proxima Nova", Tahoma, Verdana, sans-serif;
-  font-size: 1.5rem;    /* 24px. the browser's default is 1rem (16px) */
+  font-size: 1.5rem;    /* 1.5 x the size of 1rem, which is set in the desktop section near the end */
   color: var(--aqua-darkest);
   /* replace with an image */
   background: var(--gloss-ice) fixed;
@@ -328,7 +328,7 @@ nav a[href="contact.html"] {
   display: block;
   position: relative;   /* lets the letters position themselves inside it */
   margin: 0 auto;       /* centered */
-  width: 600px;
+  width: 37.5rem;
   max-width: 90%;       /* shrink on small screens */
   aspect-ratio: 2301 / 335; /* the image's own proportions */
 }
@@ -410,6 +410,32 @@ nav a[href="contact.html"] {
   margin: 0.5rem 0;
 }
 
+/* "software developer" in the tagline waves forever */
+.wave-word {
+  display: inline-block;    /* keeps each word in one piece if the line wraps */
+}
+
+.wave-word span {
+  display: inline-block;    /* plain inline text can't be moved with transform */
+  animation: wave 1.6s ease-in-out infinite; /* infinite = loop */
+  animation-delay: calc(var(--i) * 0.1s - 2s); /* each letter is a little behind the one before.
+                                                  the - 2s makes them all already moving when the page loads */
+}
+
+/* one wave: up and back down */
+@keyframes wave {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-25%); }
+  100% { transform: translateY(0); }
+}
+
+/* some people turn off animations in their computer's settings because motion makes them sick */
+@media (prefers-reduced-motion: reduce) {
+  .wave-word span {
+    animation: none;
+  }
+}
+
 /* a heading plus its box */
 .text-section {
   margin: 1.5rem 1rem;  /* 1.5rem above and below, 1rem left and right */
@@ -454,9 +480,36 @@ nav a[href="contact.html"] {
   list-style-type: "✧ ";   /* any character in quotes works. the space keeps it off the text */
 }
 
+/* ---------- home page ---------- */
+
+/* the resume, LinkedIn and GitHub buttons under my name.
+   .icon-links (in the music section) makes the row, and this makes it smaller */
+.icon-links.quick-links {
+  gap: 1.5rem;
+  font-size: 1.125rem;
+  text-align: center;
+}
+
+.quick-links a {
+  min-width: 4.5rem;        /* wider than a grown button, so the others don't move */
+}
+
+.icon-links.quick-links img {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin: 0 auto 0.4rem;    /* centered, with a gap above the word */
+}
+
+/* same idea as the page buttons: the smaller margins cancel out the extra size */
+.icon-links.quick-links a:hover img {
+  width: 3.85rem;
+  height: 3.85rem;
+  margin: -0.3rem auto 0.1rem; /* (3.85 - 3.25) / 2 = 0.3 less on the top and bottom */
+}
+
 /* ---------- projects page ---------- */
 
-/* a 2 x 2 grid of gifs */
+/* a 2 x 2 grid of gifs. the home page uses it too */
 .clips {
   display: grid;
   grid-template-columns: 1fr 1fr; /* 2 columns of equal width */
@@ -554,7 +607,7 @@ nav a[href="contact.html"] {
   margin: 0.25rem 0 0;
 }
 
-/* a row of app buttons, on the music and contact pages */
+/* a row of app buttons, on the home, music and contact pages */
 .icon-links {
   display: flex;
   justify-content: center;
@@ -708,6 +761,16 @@ nav a[href="contact.html"] {
   margin: 0 auto;           /* centered */
   border: none;
   border-radius: var(--radius);
+}
+
+/* ---------- desktop ----------
+   1rem is normally 16px. making it smaller here shrinks everything measured in rem at once:
+   text, buttons, my photo, spacing. the cursors are images, so they stay the same.
+   to change the size of the whole site, change this one number */
+@media (min-width: 601px) {
+  html {
+    font-size: 85%;         /* 1rem = 13.6px */
+  }
 }
 
 /* ---------- phones ----------
